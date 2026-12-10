@@ -18,18 +18,18 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Discover affordable nearby stays with staywise.">
+  <meta name="description" content="Discover homes and stays with Enkaji.">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="staywise">
+  <meta name="apple-mobile-web-app-title" content="Enkaji">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>staywise</title>
+  <title>Enkaji</title>
   <link rel="manifest" href="manifest.json">
   <script src="maps-config.js"></script>
 </head>
@@ -43,8 +43,8 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    window.staywiseMapsReady = new Promise((resolve) => {
-      const key = window.staywiseGoogleMapsApiKey;
+    window.enkajiMapsReady = new Promise((resolve) => {
+      const key = window.enkajiGoogleMapsApiKey;
       if (!key || key === 'REPLACE_WITH_RESTRICTED_KEY') {
         console.warn('Google Maps key is not configured. See web/maps-config.js.example.');
         resolve();
@@ -59,7 +59,7 @@
       document.head.appendChild(mapsScript);
     });
 
-    window.staywiseMapsReady.then(() => {
+    window.enkajiMapsReady.then(() => {
       const flutterScript = document.createElement('script');
       flutterScript.src = 'flutter_bootstrap.js';
       flutterScript.async = true;

@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../shared/models/property.dart';
 import 'stay_booking.dart';
 
-const String _bookingsStorageKey = 'staywise_bookings_v1';
+const String _bookingsStorageKey = 'enkaji_bookings_v1';
 
 final AsyncNotifierProvider<BookingController, List<StayBooking>>
     bookingsProvider =

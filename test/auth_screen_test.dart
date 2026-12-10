@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:staywise/features/auth/auth_screen.dart';
+import 'package:enkaji/features/auth/auth_screen.dart';
 
 void main() {
   testWidgets('renders the sign-in form and bundled Lottie animation', (

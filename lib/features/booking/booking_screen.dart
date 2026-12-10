@@ -298,7 +298,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'This is an estimate only. Staywise does not collect payment or confirm availability; complete your booking directly with the host or partner.',
+                        'This is an estimate only. Enkaji does not collect payment or confirm availability; complete your booking directly with the host or partner.',
                         style: TextStyle(
                           color: AppColors.green,
                           fontSize: 12,
@@ -494,7 +494,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     final double total =
         base + property.cleaningFee + (base + property.cleaningFee) * property.taxRate;
     final String message =
-        'Hi ${property.hostName}, I found ${property.title} on Staywise. '
+        'Hi ${property.hostName}, I found ${property.title} on Enkaji. '
         'Is it available from ${_formatDate(_dateRange.start)} to '
         '${_formatDate(_dateRange.end)} for $_guestCount '
         '${_guestCount == 1 ? 'guest' : 'guests'}? The displayed estimate is '
@@ -591,7 +591,7 @@ class _BookingOptionsSheet extends StatelessWidget {
               ),
             const SizedBox(height: 14),
             const Text(
-              'Staywise does not confirm availability or take payment. Check the final price, terms, and legitimacy with the host or partner before paying.',
+              'Enkaji does not confirm availability or take payment. Check the final price, terms, and legitimacy with the host or partner before paying.',
               style: TextStyle(
                 color: AppColors.muted,
                 fontSize: 11,

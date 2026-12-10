@@ -103,7 +103,7 @@ class AppShell extends StatelessWidget {
                         ),
                         const SizedBox(width: 11),
                         Text(
-                          'staywise',
+                          'Enkaji',
                           style: Theme.of(context).textTheme.titleLarge
                               ?.copyWith(
                                 fontWeight: FontWeight.w800,

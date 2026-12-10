@@ -1,4 +1,4 @@
-# staywise
+# Enkaji
 
 A responsive Flutter application for discovering affordable nearby stays with a swipe-first interface. Public inventory is loaded from approved Supabase listings.
 
@@ -27,7 +27,7 @@ Never put a Supabase `service_role` or secret key in the Flutter app.
 Email/password sign-up, sign-in, and password reset use Supabase Auth. Host
 listing submissions are stored in Supabase and remain pending until approved;
 guest discovery only reads approved database listings. Apply
-[`supabase/migrations/202612090001_staywise_listings.sql`](./supabase/migrations/202612090001_staywise_listings.sql)
+[`supabase/migrations/202612090001_enkaji_listings.sql`](./supabase/migrations/202612090001_enkaji_listings.sql)
 in the Supabase SQL Editor (or with the Supabase CLI) before using host
 submissions or remote listings. Without the migration, those database requests
 will return an error. Sample listings remain available as demo data.
@@ -38,8 +38,8 @@ update tables, policies, storage buckets, or functions in the hosted dashboard.
 The SQL migration files in this repository must be applied to that project
 separately. For a fresh project, apply migrations in filename order:
 
-1. `supabase/migrations/202612090001_staywise_listings.sql`
-2. `supabase/migrations/202612090002_secure_listings_and_booking_activity.sql`
+1. `supabase/migrations/202612090001_enkaji_listings.sql`
+2. `supabase/migrations/202612090002_enkaji_secure_listings_and_booking_activity.sql`
 
 In the dashboard, open **SQL Editor**, create a query, paste the full contents
 of each migration in order, and run it. Do not expose a service-role key in the
@@ -82,7 +82,7 @@ and server-side identity verification are still needed before production.
 - Account-scoped Supabase booking activity; a contact or affiliate handoff is never labeled confirmed by itself
 - Responsive bottom navigation on smaller screens and a side navigation rail on wide screens
 
-Public inventory is loaded only from approved Supabase rows; no hard-coded demo stays are merged into guest discovery. Listings, images, prices, coordinates, host contacts, and affiliate checkout URLs still require host verification before launch. Host submissions are associated with the signed-in Supabase user. Hosts can edit pending submissions but cannot set the listing status; only accounts inserted into `listing_moderators` can approve/reject through the guarded database function. Public listing reads return approved rows only. Uploaded photos use the private `staywise-property-photos` bucket, restricted to authenticated uploads into the owner's pending-listing folder, with a 10 MB limit and JPEG/PNG/WebP content types. Guests receive time-limited signed URLs only for approved listings; owners and reviewers can view photos for their listings. The bucket policy and tables are created by migration 002. Add reviewer UUIDs only from a trusted Supabase admin context; do not expose service-role credentials in the client. Configure `hostPhoneE164` with a verified host number for WhatsApp/call handoff and `affiliateBookingUrl` with a verified HTTPS partner checkout URL. Templates may use `{checkin}`, `{checkout}`, `{guests}`, and `{nights}`. Handoffs are recorded to the signed-in user's activity before opening the external app. A host may mark a direct host inquiry confirmed only after independently agreeing availability and final terms with the guest. Affiliate clicks remain unconfirmed until a trusted partner callback is implemented; no such callback or payment integration exists yet. The app does not check availability, collect payment, process cancellations/refunds, or guarantee a booking. Previous local demo trip records are not imported as reservations. Google OAuth and in-app messaging remain unintegrated. The Google Maps key shared during setup must be revoked/rotated in Google Cloud and any replacement restricted by platform, origin, API, and quota; do not commit keys. Location access is optional; users can search the Portland area by setting the location or granting location access.
+Public inventory is loaded only from approved Supabase rows; no hard-coded demo stays are merged into guest discovery. Listings, images, prices, coordinates, host contacts, and affiliate checkout URLs still require host verification before launch. Host submissions are associated with the signed-in Supabase user. Hosts can edit pending submissions but cannot set the listing status; only accounts inserted into `listing_moderators` can approve/reject through the guarded database function. Public listing reads return approved rows only. Uploaded photos use the private `enkaji-property-photos` bucket, restricted to authenticated uploads into the owner's pending-listing folder, with a 10 MB limit and JPEG/PNG/WebP content types. Guests receive time-limited signed URLs only for approved listings; owners and reviewers can view photos for their listings. The bucket policy and tables are created by migration 002. Add reviewer UUIDs only from a trusted Supabase admin context; do not expose service-role credentials in the client. Configure `hostPhoneE164` with a verified host number for WhatsApp/call handoff and `affiliateBookingUrl` with a verified HTTPS partner checkout URL. Templates may use `{checkin}`, `{checkout}`, `{guests}`, and `{nights}`. Handoffs are recorded to the signed-in user's activity before opening the external app. A host may mark a direct host inquiry confirmed only after independently agreeing availability and final terms with the guest. Affiliate clicks remain unconfirmed until a trusted partner callback is implemented; no such callback or payment integration exists yet. The app does not check availability, collect payment, process cancellations/refunds, or guarantee a booking. Previous local demo trip records are not imported as reservations. Google OAuth and in-app messaging remain unintegrated. The Google Maps key shared during setup must be revoked/rotated in Google Cloud and any replacement restricted by platform, origin, API, and quota; do not commit keys. Location access is optional; users can search the Portland area by setting the location or granting location access.
 
 ## Structure
 

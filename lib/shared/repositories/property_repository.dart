@@ -30,7 +30,7 @@ propertyCatalogProvider = FutureProvider<List<Property>>((Ref ref) async {
   return withSignedPhotos;
 });
 
-const String listingPhotosBucket = 'staywise-property-photos';
+const String listingPhotosBucket = 'enkaji-property-photos';
 
 Future<String> resolveListingPhoto(String storedImage) async {
   if (storedImage.isEmpty || storedImage.startsWith('https://')) {

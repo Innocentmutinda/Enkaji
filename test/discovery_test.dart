@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:staywise/core/utils/formatters.dart';
-import 'package:staywise/features/discovery/discovery_state.dart';
-import 'package:staywise/features/discovery/property_data.dart';
+import 'package:enkaji/core/utils/formatters.dart';
+import 'package:enkaji/features/discovery/discovery_state.dart';
+import 'package:enkaji/features/discovery/property_data.dart';
 
 void main() {
   group('location and pricing helpers', () {

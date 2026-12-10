@@ -104,7 +104,7 @@ begin
         or exists (
           select 1
           from storage.objects o
-          where o.bucket_id = 'staywise-property-photos'
+          where o.bucket_id = 'enkaji-property-photos'
             and o.name = image_path.path
             and (storage.foldername(o.name))[1] = p.owner_id::text
             and (storage.foldername(o.name))[2] = p.id::text
@@ -165,8 +165,8 @@ insert into storage.buckets (
   allowed_mime_types
 )
 values (
-  'staywise-property-photos',
-  'staywise-property-photos',
+  'enkaji-property-photos',
+  'enkaji-property-photos',
   false,
   10485760,
   array['image/jpeg', 'image/png', 'image/webp']
@@ -182,7 +182,7 @@ create policy "Guests read approved listing photos"
   on storage.objects for select
   to anon, authenticated
   using (
-    bucket_id = 'staywise-property-photos'
+    bucket_id = 'enkaji-property-photos'
     and exists (
       select 1
       from public.properties p
@@ -201,7 +201,7 @@ create policy "Hosts upload listing photos to their folder"
   on storage.objects for insert
   to authenticated
   with check (
-    bucket_id = 'staywise-property-photos'
+    bucket_id = 'enkaji-property-photos'
     and (storage.foldername(name))[1] = auth.uid()::text
     and exists (
       select 1
@@ -218,7 +218,7 @@ create policy "Hosts update listing photos in their folder"
   on storage.objects for update
   to authenticated
   using (
-    bucket_id = 'staywise-property-photos'
+    bucket_id = 'enkaji-property-photos'
     and (storage.foldername(name))[1] = auth.uid()::text
     and exists (
       select 1
@@ -229,7 +229,7 @@ create policy "Hosts update listing photos in their folder"
     )
   )
   with check (
-    bucket_id = 'staywise-property-photos'
+    bucket_id = 'enkaji-property-photos'
     and (storage.foldername(name))[1] = auth.uid()::text
     and exists (
       select 1
@@ -246,7 +246,7 @@ create policy "Hosts delete listing photos in their folder"
   on storage.objects for delete
   to authenticated
   using (
-    bucket_id = 'staywise-property-photos'
+    bucket_id = 'enkaji-property-photos'
     and (storage.foldername(name))[1] = auth.uid()::text
   );
 

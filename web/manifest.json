@@ -1,11 +1,11 @@
 {
-    "name": "staywise",
-    "short_name": "staywise",
+    "name": "Enkaji",
+    "short_name": "Enkaji",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F7F8F5",
     "theme_color": "#226B4E",
-    "description": "Discover affordable nearby stays with staywise.",
+    "description": "Discover homes and stays with Enkaji.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -169,7 +169,7 @@ class _BookingHandoffScreenState extends ConsumerState<BookingHandoffScreen> {
         property.hostPhoneE164?.replaceAll(RegExp(r'[^0-9+]'), '') ?? '';
     final String message =
         'Hi ${property.hostName}, I found ${property.title} '
-        'on Staywise. I am interested in ${_dateOnly(_dateRange.start)} to '
+        'on Enkaji. I am interested in ${_dateOnly(_dateRange.start)} to '
         '${_dateOnly(_dateRange.end)} for $_guestCount guest(s). '
         'The estimated total is ${formatPrice(_estimatedTotal(property))} USD. '
         'Please confirm availability and final terms.';
@@ -524,7 +524,7 @@ class _BookingDisclaimer extends StatelessWidget {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Staywise records the request, then opens the host or partner contact. It does not check availability, collect payment, or treat a click as a reservation.',
+              'Enkaji records the request, then opens the host or partner contact. It does not check availability, collect payment, or treat a click as a reservation.',
               style: TextStyle(
                 color: Color(0xFF795717),
                 fontSize: 12,
@@ -583,7 +583,7 @@ class _HandoffOptions extends StatelessWidget {
               ),
             const SizedBox(height: 8),
             const Text(
-              'No payment is collected in Staywise.',
+              'No payment is collected in Enkaji.',
               style: TextStyle(color: AppColors.muted, fontSize: 11),
             ),
           ],

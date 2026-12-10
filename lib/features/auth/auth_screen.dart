@@ -447,7 +447,7 @@ class _AuthTopBar extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          'staywise',
+          'Enkaji',
           style: Theme.of(context).textTheme.titleLarge
               ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -1),
         ),
@@ -539,7 +539,7 @@ class _AuthIllustration extends StatelessWidget {
                 Expanded(
                   flex: 5,
                   child: Lottie.asset(
-                    'assets/animations/stay_home.json',
+                    'assets/animations/enkaji_home.json',
                     fit: BoxFit.contain,
                     repeat: true,
                   ),
@@ -554,7 +554,7 @@ class _AuthIllustration extends StatelessWidget {
                   height: 320,
                   width: double.infinity,
                   child: Lottie.asset(
-                    'assets/animations/stay_home.json',
+                    'assets/animations/enkaji_home.json',
                     fit: BoxFit.contain,
                     repeat: true,
                   ),

@@ -306,7 +306,7 @@ class _HostListingFormScreenState extends ConsumerState<HostListingFormScreen> {
       throw StateError('The selected photo type changed before upload.');
     }
     await Supabase.instance.client.storage
-        .from('staywise-property-photos')
+        .from('enkaji-property-photos')
         .uploadBinary(
           path,
           await photo.readAsBytes(),
@@ -609,7 +609,7 @@ class _HostListingFormScreenState extends ConsumerState<HostListingFormScreen> {
                         onPressed: _submitting ? null : _pickPhoto,
                         icon: const Icon(Icons.photo_library_outlined),
                         label: Text(
-                          _pickedPhoto?.name ?? 'Upload photo to Staywise',
+                          _pickedPhoto?.name ?? 'Upload photo to Enkaji',
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -704,7 +704,7 @@ class _HostListingFormScreenState extends ConsumerState<HostListingFormScreen> {
                       ),
                       const SizedBox(height: 12),
                       const Text(
-                        'Uploaded photos are stored in Staywise Storage. Your listing remains hidden from guests until an authorized reviewer approves it.',
+                        'Uploaded photos are stored in Enkaji Storage. Your listing remains hidden from guests until an authorized reviewer approves it.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: AppColors.muted,
@@ -792,7 +792,7 @@ class _EmptyHostListings extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Text(
-              'List your place on Staywise',
+              'List your place on Enkaji',
               style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),

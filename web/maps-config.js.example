@@ -1,1 +1,1 @@
-window.staywiseGoogleMapsApiKey = 'REPLACE_WITH_RESTRICTED_KEY';
+window.enkajiGoogleMapsApiKey = 'REPLACE_WITH_RESTRICTED_KEY';

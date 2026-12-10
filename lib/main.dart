@@ -26,7 +26,7 @@ class StayLocalApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final GoRouter router = createAppRouter();
     return MaterialApp.router(
-      title: 'staywise',
+      title: 'Enkaji',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       routerConfig: router,
