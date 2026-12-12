@@ -24,6 +24,7 @@ class DiscoveryScreen extends ConsumerStatefulWidget {
 class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
   late final CardSwiperController _swiperController = CardSwiperController();
   bool _deckEnded = false;
+  bool _retriedEmptyCatalog = false;
 
   @override
   void dispose() {
@@ -33,6 +34,11 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
 
   void _swipe(CardSwiperDirection direction) {
     _swiperController.swipe(direction);
+  }
+
+  void _refreshListings() {
+    ref.invalidate(propertyCatalogProvider);
+    ref.read(discoveryProvider.notifier).resetDeck();
   }
 
   Future<void> _openFilters() async {
@@ -75,10 +81,20 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
       },
     );
     final DiscoveryState state = ref.watch(discoveryProvider);
-    final AsyncValue<List<Property>> propertyCatalog =
-        ref.watch(propertyCatalogProvider);
-    final List<Property> properties =
-        state.discoverableProperties(propertyCatalog.value ?? <Property>[]);
+    final AsyncValue<List<Property>> propertyCatalog = ref.watch(
+      propertyCatalogProvider,
+    );
+    if (!_retriedEmptyCatalog &&
+        propertyCatalog.hasValue &&
+        propertyCatalog.value?.isEmpty == true) {
+      _retriedEmptyCatalog = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _refreshListings();
+      });
+    }
+    final List<Property> properties = state.discoverableProperties(
+      propertyCatalog.value ?? <Property>[],
+    );
     final Size screenSize = MediaQuery.sizeOf(context);
     final bool wide = screenSize.width > 600;
     return SafeArea(
@@ -102,14 +118,25 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
             if (propertyCatalog.hasError)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  'Could not load approved listings from Supabase: ${propertyCatalog.error}',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Color(0xFF9A4A40),
-                    fontSize: 11,
-                  ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        'Could not load approved listings from Supabase: ${propertyCatalog.error}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Color(0xFF9A4A40),
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: 'Retry loading stays',
+                      onPressed: _refreshListings,
+                      icon: const Icon(Icons.refresh),
+                    ),
+                  ],
                 ),
               ),
             const SizedBox(height: 12),
@@ -127,9 +154,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                       .toDouble();
                   if (propertyCatalog.isLoading) {
                     return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.green,
-                      ),
+                      child: CircularProgressIndicator(color: AppColors.green),
                     );
                   }
                   if (properties.isEmpty || _deckEnded) {
@@ -147,6 +172,7 @@ class _DiscoveryScreenState extends ConsumerState<DiscoveryScreen> {
                             onReset: () => ref
                                 .read(discoveryProvider.notifier)
                                 .resetDeck(),
+                            onRefreshListings: _refreshListings,
                           ),
                         ),
                       ),
@@ -475,7 +501,7 @@ class _FilterBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 9),
-        for (final double radius in <double>[2, 5, 15])
+        for (final double radius in <double>[50, 250, 1000])
           Padding(
             padding: EdgeInsets.only(right: radius == 15 ? 0 : 6),
             child: _RadiusChip(
@@ -671,10 +697,10 @@ class _FilterSheet extends ConsumerWidget {
               ],
             ),
             Slider(
-              value: state.maxNightlyPrice.clamp(20, 100).toDouble(),
-              min: 20,
-              max: 100,
-              divisions: 16,
+              value: state.maxNightlyPrice.clamp(2000, 30000).toDouble(),
+              min: 2000,
+              max: 30000,
+              divisions: 14,
               activeColor: AppColors.green,
               label: formatPrice(state.maxNightlyPrice),
               onChanged: (double value) =>
@@ -688,7 +714,7 @@ class _FilterSheet extends ConsumerWidget {
             const SizedBox(height: 10),
             Wrap(
               spacing: 9,
-              children: <double>[2, 5, 15, 25].map((double radius) {
+              children: <double>[50, 250, 500, 1000].map((double radius) {
                 return ChoiceChip(
                   label: Text('${radius.toStringAsFixed(0)} km'),
                   selected: state.radiusKm == radius,
@@ -718,11 +744,13 @@ class _EmptyState extends StatelessWidget {
     required this.onExpandRadius,
     required this.onIncreaseBudget,
     required this.onReset,
+    required this.onRefreshListings,
   });
 
   final VoidCallback onExpandRadius;
   final VoidCallback onIncreaseBudget;
   final VoidCallback onReset;
+  final VoidCallback onRefreshListings;
 
   @override
   Widget build(BuildContext context) {
@@ -761,6 +789,15 @@ class _EmptyState extends StatelessWidget {
             style: TextStyle(color: AppColors.muted, height: 1.5),
           ),
           const SizedBox(height: 22),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onRefreshListings,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Refresh stays'),
+            ),
+          ),
+          const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(

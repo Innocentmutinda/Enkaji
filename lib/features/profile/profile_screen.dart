@@ -289,17 +289,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   _ProfileRowData(
                     icon: Icons.language,
                     label: 'Language',
-                    value: 'English (US)',
+                    value: 'English (Kenya)',
                   ),
                   _ProfileRowData(
                     icon: Icons.payments_outlined,
                     label: 'Currency',
-                    value: 'USD — US Dollar',
+                    value: 'KES — Kenyan Shilling',
                   ),
                   _ProfileRowData(
                     icon: Icons.location_on_outlined,
                     label: 'Search centered near',
-                    value: 'Portland, Oregon',
+                    value: 'Nairobi, Kenya',
                   ),
                 ],
               ),

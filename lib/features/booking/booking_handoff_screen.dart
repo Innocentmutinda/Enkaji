@@ -171,7 +171,7 @@ class _BookingHandoffScreenState extends ConsumerState<BookingHandoffScreen> {
         'Hi ${property.hostName}, I found ${property.title} '
         'on Enkaji. I am interested in ${_dateOnly(_dateRange.start)} to '
         '${_dateOnly(_dateRange.end)} for $_guestCount guest(s). '
-        'The estimated total is ${formatPrice(_estimatedTotal(property))} USD. '
+        'The estimated total is ${formatPrice(_estimatedTotal(property))} KES. '
         'Please confirm availability and final terms.';
     return switch (channel) {
       BookingHandoffChannel.hostWhatsApp => Uri.https(
@@ -498,7 +498,7 @@ class _PriceRow extends StatelessWidget {
           ),
         ),
         Text(
-          '${formatPrice(amount)} USD',
+          '${formatPrice(amount)} KES',
           style: TextStyle(fontWeight: bold ? FontWeight.w800 : null),
         ),
       ],

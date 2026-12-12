@@ -30,7 +30,7 @@ guest discovery only reads approved database listings. Apply
 [`supabase/migrations/202612090001_enkaji_listings.sql`](./supabase/migrations/202612090001_enkaji_listings.sql)
 in the Supabase SQL Editor (or with the Supabase CLI) before using host
 submissions or remote listings. Without the migration, those database requests
-will return an error. Sample listings remain available as demo data.
+will return an error.
 
 **Important:** putting the project URL and public key in `supabase.local.json`
 only connects the running app to your Supabase project. It does not create or
@@ -40,10 +40,17 @@ separately. For a fresh project, apply migrations in filename order:
 
 1. `supabase/migrations/202612090001_enkaji_listings.sql`
 2. `supabase/migrations/202612090002_enkaji_secure_listings_and_booking_activity.sql`
+3. `supabase/migrations/202612100001_kenya_demo_listings.sql`
 
-In the dashboard, open **SQL Editor**, create a query, paste the full contents
-of each migration in order, and run it. Do not expose a service-role key in the
-Flutter app. This workspace has not applied SQL to your hosted project.
+Migration 003 adds 50 clearly marked fictional demo stays in locations across
+Kenya, with illustrative Unsplash photos and prices in Kenyan shillings. It has
+been applied to the Supabase project connected by `supabase.local.json`. Demo
+listings have no owner or contact details and are not real, available rentals.
+
+For a fresh project, open **SQL Editor**, create a query, paste the full
+contents of each migration in order, and run it. Do not expose a service-role
+key in the Flutter app. Migrations 001 and 002 were already present in the
+connected project; migration 003 has now been applied.
 
 To grant reviewer access, a trusted project owner can add a signed-up user's
 auth UUID in the SQL Editor. The same trusted context can approve submissions:
@@ -82,7 +89,8 @@ and server-side identity verification are still needed before production.
 - Account-scoped Supabase booking activity; a contact or affiliate handoff is never labeled confirmed by itself
 - Responsive bottom navigation on smaller screens and a side navigation rail on wide screens
 
-Public inventory is loaded only from approved Supabase rows; no hard-coded demo stays are merged into guest discovery. Listings, images, prices, coordinates, host contacts, and affiliate checkout URLs still require host verification before launch. Host submissions are associated with the signed-in Supabase user. Hosts can edit pending submissions but cannot set the listing status; only accounts inserted into `listing_moderators` can approve/reject through the guarded database function. Public listing reads return approved rows only. Uploaded photos use the private `enkaji-property-photos` bucket, restricted to authenticated uploads into the owner's pending-listing folder, with a 10 MB limit and JPEG/PNG/WebP content types. Guests receive time-limited signed URLs only for approved listings; owners and reviewers can view photos for their listings. The bucket policy and tables are created by migration 002. Add reviewer UUIDs only from a trusted Supabase admin context; do not expose service-role credentials in the client. Configure `hostPhoneE164` with a verified host number for WhatsApp/call handoff and `affiliateBookingUrl` with a verified HTTPS partner checkout URL. Templates may use `{checkin}`, `{checkout}`, `{guests}`, and `{nights}`. Handoffs are recorded to the signed-in user's activity before opening the external app. A host may mark a direct host inquiry confirmed only after independently agreeing availability and final terms with the guest. Affiliate clicks remain unconfirmed until a trusted partner callback is implemented; no such callback or payment integration exists yet. The app does not check availability, collect payment, process cancellations/refunds, or guarantee a booking. Previous local demo trip records are not imported as reservations. Google OAuth and in-app messaging remain unintegrated. The Google Maps key shared during setup must be revoked/rotated in Google Cloud and any replacement restricted by platform, origin, API, and quota; do not commit keys. Location access is optional; users can search the Portland area by setting the location or granting location access.
+Public inventory is loaded only from approved Supabase rows; no hard-coded demo stays are merged into guest discovery. Listings, images, prices, coordinates, host contacts, and affiliate checkout URLs still require host verification before launch. Host submissions are associated with the signed-in Supabase user. Hosts can edit pending submissions but cannot set the listing status; only accounts inserted into `listing_moderators` can approve/reject through the guarded database function. Public listing reads return approved rows only. Uploaded photos use the private `enkaji-property-photos` bucket, restricted to authenticated uploads into the owner's pending-listing folder, with a 10 MB limit and JPEG/PNG/WebP content types. Guests receive time-limited signed URLs only for approved listings; owners and reviewers can view photos for their listings. The bucket policy and tables are created by migration 002. Add reviewer UUIDs only from a trusted Supabase admin context; do not expose service-role credentials in the client. Configure `hostPhoneE164` with a verified host number for WhatsApp/call handoff and `affiliateBookingUrl` with a verified HTTPS partner checkout URL. Templates may use `{checkin}`, `{checkout}`, `{guests}`, and `{nights}`. Handoffs are recorded to the signed-in user's activity before opening the external app. A host may mark a direct host inquiry confirmed only after independently agreeing availability and final terms with the guest. Affiliate clicks remain unconfirmed until a trusted partner callback is implemented; no such callback or payment integration exists yet. The app does not check availability, collect payment, process cancellations/refunds, or guarantee a booking. Previous local demo trip records are not imported as reservations. Google OAuth and in-app messaging remain unintegrated. The Google Maps key shared during setup must be revoked/rotated in Google Cloud and any replacement restricted by platform, origin, API, and quota; do not commit keys. Location access is optional; the discovery screen starts centered on Nairobi,
+Kenya, and users can search near their current location by granting permission.
 
 ## Structure
 

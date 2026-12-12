@@ -190,6 +190,20 @@ class _DetailContent extends StatelessWidget {
             currentPhoto: currentPhoto,
             onPhotoChanged: onPhotoChanged,
           ),
+          if (property.isDemo) ...<Widget>[
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF3D6),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: const Text(
+                'Demo listing — this property, host, price, and photos are illustrative only.',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
           const SizedBox(height: 23),
           Row(
             children: <Widget>[
@@ -302,7 +316,7 @@ class _DetailContent extends StatelessWidget {
           ),
           const SizedBox(height: 9),
           Text(
-            '${property.neighborhood}, Portland',
+            '${property.neighborhood}, Kenya',
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 10),
@@ -539,7 +553,7 @@ class _MapPreview extends StatelessWidget {
                 borderRadius: BorderRadius.circular(9),
               ),
               child: Text(
-                '${property.neighborhood} · Portland',
+                '${property.neighborhood} · Kenya',
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,

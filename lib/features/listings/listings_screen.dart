@@ -33,17 +33,19 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
   @override
   Widget build(BuildContext context) {
     final DiscoveryState discovery = ref.watch(discoveryProvider);
-    final AsyncValue<List<Property>> propertyCatalog =
-        ref.watch(propertyCatalogProvider);
-    final List<Property> catalog =
-        propertyCatalog.value ?? <Property>[];
+    final AsyncValue<List<Property>> propertyCatalog = ref.watch(
+      propertyCatalogProvider,
+    );
+    final List<Property> catalog = propertyCatalog.value ?? <Property>[];
     final List<Property> listings = catalog.where((Property property) {
       final String query = _query.trim().toLowerCase();
       return query.isEmpty ||
           property.title.toLowerCase().contains(query) ||
           property.neighborhood.toLowerCase().contains(query) ||
           property.type.toLowerCase().contains(query) ||
-          property.amenities.any((String amenity) => amenity.toLowerCase().contains(query));
+          property.amenities.any(
+            (String amenity) => amenity.toLowerCase().contains(query),
+          );
     }).toList();
     listings.sort((Property a, Property b) {
       switch (_sort) {
@@ -65,8 +67,8 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
           final int columns = constraints.maxWidth > 1100
               ? 3
               : wide
-                  ? 2
-                  : 1;
+              ? 2
+              : 1;
           return Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1180),
@@ -78,16 +80,21 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
                     const SizedBox(height: 22),
                     Text(
                       'All stays',
-                      style:
-                          Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -1,
-                              ),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -1,
+                          ),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       '${listings.length} places in ${discovery.locationName} · transparent prices, no surprises',
                       style: const TextStyle(color: AppColors.muted),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Demo listings use fictional hosts, sample prices, and illustrative photos.',
+                      style: TextStyle(color: AppColors.muted, fontSize: 12),
                     ),
                     if (propertyCatalog.hasError)
                       Padding(
@@ -132,19 +139,19 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
                               setState(() => _sort = value),
                           itemBuilder: (BuildContext context) =>
                               const <PopupMenuEntry<_ListingSort>>[
-                            PopupMenuItem(
-                              value: _ListingSort.recommended,
-                              child: Text('Top rated'),
-                            ),
-                            PopupMenuItem(
-                              value: _ListingSort.lowestPrice,
-                              child: Text('Lowest total price'),
-                            ),
-                            PopupMenuItem(
-                              value: _ListingSort.closest,
-                              child: Text('Closest to me'),
-                            ),
-                          ],
+                                PopupMenuItem(
+                                  value: _ListingSort.recommended,
+                                  child: Text('Top rated'),
+                                ),
+                                PopupMenuItem(
+                                  value: _ListingSort.lowestPrice,
+                                  child: Text('Lowest total price'),
+                                ),
+                                PopupMenuItem(
+                                  value: _ListingSort.closest,
+                                  child: Text('Closest to me'),
+                                ),
+                              ],
                           child: Container(
                             height: 54,
                             padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -157,9 +164,10 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
                               children: <Widget>[
                                 Icon(Icons.swap_vert_rounded, size: 19),
                                 SizedBox(width: 6),
-                                Text('Sort',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.w700)),
+                                Text(
+                                  'Sort',
+                                  style: TextStyle(fontWeight: FontWeight.w700),
+                                ),
                               ],
                             ),
                           ),
@@ -186,19 +194,20 @@ class _ListingsScreenState extends ConsumerState<ListingsScreen> {
                               padding: const EdgeInsets.only(bottom: 20),
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: columns,
-                                mainAxisExtent: 355,
-                                crossAxisSpacing: 18,
-                                mainAxisSpacing: 18,
-                              ),
+                                    crossAxisCount: columns,
+                                    mainAxisExtent: 355,
+                                    crossAxisSpacing: 18,
+                                    mainAxisSpacing: 18,
+                                  ),
                               itemCount: listings.length,
                               itemBuilder: (BuildContext context, int index) {
                                 final Property property = listings[index];
                                 return _ListingCard(
                                   property: property,
                                   distance: discovery.distanceTo(property),
-                                  isSaved:
-                                      discovery.savedIds.contains(property.id),
+                                  isSaved: discovery.savedIds.contains(
+                                    property.id,
+                                  ),
                                 );
                               },
                             ),
@@ -231,140 +240,167 @@ class _ListingCard extends ConsumerWidget {
       color: Colors.white,
       borderRadius: BorderRadius.circular(22),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          SizedBox(
-            height: 180,
-            child: Stack(
-              fit: StackFit.expand,
-              children: <Widget>[
-                CachedNetworkImage(
-                  imageUrl: property.images.first,
-                  fit: BoxFit.cover,
-                  placeholder: (BuildContext context, String url) =>
-                      const ShimmerPlaceholder(),
-                  errorWidget: (BuildContext context, String url, Object error) =>
-                      const ColoredBox(
-                    color: Color(0xFFE4E9E1),
-                    child: Center(
-                      child: Icon(Icons.home_work_outlined,
-                          size: 48, color: AppColors.muted),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 11,
-                  right: 11,
-                  child: IconButton.filledTonal(
-                    tooltip: isSaved ? 'Remove from saved' : 'Save stay',
-                    onPressed: () => ref
-                        .read(discoveryProvider.notifier)
-                        .toggleSaved(property),
-                    style: IconButton.styleFrom(
-                      backgroundColor: Colors.white.withValues(alpha: .93),
-                      foregroundColor: AppColors.green,
-                    ),
-                    icon: Icon(isSaved ? Icons.favorite : Icons.favorite_border),
-                  ),
-                ),
-                Positioned(
-                  left: 12,
-                  bottom: 11,
-                  child: _PhotoLabel(
-                    icon: Icons.near_me_outlined,
-                    text: formatDistance(distance),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(15, 12, 15, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      child: InkWell(
+        onTap: () => context.push('/property/${property.id}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            SizedBox(
+              height: 180,
+              child: Stack(
+                fit: StackFit.expand,
                 children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          property.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.w800),
-                        ),
-                      ),
-                      const Icon(Icons.star, size: 15, color: Color(0xFFE6A92C)),
-                      const SizedBox(width: 3),
-                      Text(
-                        property.rating.toStringAsFixed(2),
-                        style: const TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w700),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${property.type} · ${property.neighborhood}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        const TextStyle(color: AppColors.muted, fontSize: 11),
-                  ),
-                  const Spacer(),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: <Widget>[
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            Text(
-                              '${formatPrice(property.nightlyRate)} / night',
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.w800, fontSize: 15),
+                  CachedNetworkImage(
+                    imageUrl: property.images.first,
+                    fit: BoxFit.cover,
+                    placeholder: (BuildContext context, String url) =>
+                        const ShimmerPlaceholder(),
+                    errorWidget:
+                        (BuildContext context, String url, Object error) =>
+                            const ColoredBox(
+                              color: Color(0xFFE4E9E1),
+                              child: Center(
+                                child: Icon(
+                                  Icons.home_work_outlined,
+                                  size: 48,
+                                  color: AppColors.muted,
+                                ),
+                              ),
                             ),
-                            Text(
-                              '${formatPrice(property.estimatedFirstNightTotal)} first night incl. fees',
-                              style: const TextStyle(
-                                  color: AppColors.muted, fontSize: 10),
-                            ),
-                          ],
-                        ),
+                  ),
+                  Positioned(
+                    top: 11,
+                    right: 11,
+                    child: IconButton.filledTonal(
+                      tooltip: isSaved ? 'Remove from saved' : 'Save stay',
+                      onPressed: () => ref
+                          .read(discoveryProvider.notifier)
+                          .toggleSaved(property),
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.white.withValues(alpha: .93),
+                        foregroundColor: AppColors.green,
                       ),
-                      IconButton(
-                        tooltip: 'Message host',
-                        onPressed: () =>
-                            context.push('/conversation/${property.id}'),
-                        icon: const Icon(Icons.chat_bubble_outline),
-                        color: AppColors.green,
+                      icon: Icon(
+                        isSaved ? Icons.favorite : Icons.favorite_border,
                       ),
-                      IconButton(
-                        tooltip: 'View stay details',
-                        onPressed: () => context.push('/property/${property.id}'),
-                        icon: const Icon(Icons.info_outline_rounded),
-                        color: AppColors.green,
-                      ),
-                      SizedBox(
-                        height: 36,
-                        child: FilledButton(
-                          onPressed: () => context.push('/booking/${property.id}'),
-                          style: FilledButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            textStyle: const TextStyle(fontSize: 11),
-                          ),
-                          child: const Text('Book'),
-                        ),
-                      ),
-                    ],
+                    ),
+                  ),
+                  Positioned(
+                    left: 12,
+                    bottom: 11,
+                    child: _PhotoLabel(
+                      icon: Icons.near_me_outlined,
+                      text: formatDistance(distance),
+                    ),
                   ),
                 ],
               ),
             ),
-          ),
-        ],
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(15, 12, 15, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            property.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.star,
+                          size: 15,
+                          color: Color(0xFFE6A92C),
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          property.rating.toStringAsFixed(2),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${property.type} · ${property.neighborhood}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppColors.muted,
+                        fontSize: 11,
+                      ),
+                    ),
+                    const Spacer(),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                '${formatPrice(property.nightlyRate)} / night',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              Text(
+                                '${formatPrice(property.estimatedFirstNightTotal)} first night incl. fees',
+                                style: const TextStyle(
+                                  color: AppColors.muted,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Message host',
+                          onPressed: () =>
+                              context.push('/conversation/${property.id}'),
+                          icon: const Icon(Icons.chat_bubble_outline),
+                          color: AppColors.green,
+                        ),
+                        IconButton(
+                          tooltip: 'View stay details',
+                          onPressed: () =>
+                              context.push('/property/${property.id}'),
+                          icon: const Icon(Icons.info_outline_rounded),
+                          color: AppColors.green,
+                        ),
+                        SizedBox(
+                          height: 36,
+                          child: FilledButton(
+                            onPressed: () =>
+                                context.push('/booking/${property.id}'),
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              textStyle: const TextStyle(fontSize: 11),
+                            ),
+                            child: const Text('Book'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -388,8 +424,7 @@ class _PhotoLabel extends StatelessWidget {
         children: <Widget>[
           Icon(icon, size: 12, color: Colors.white),
           const SizedBox(width: 4),
-          Text(text,
-              style: const TextStyle(color: Colors.white, fontSize: 10)),
+          Text(text, style: const TextStyle(color: Colors.white, fontSize: 10)),
         ],
       ),
     );

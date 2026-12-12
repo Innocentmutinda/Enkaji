@@ -510,7 +510,7 @@ class _HostListingFormScreenState extends ConsumerState<HostListingFormScreen> {
                           Expanded(
                             child: _field(
                               controller: _nightlyRate,
-                              label: 'Nightly price (USD)',
+                              label: 'Nightly price (KES)',
                               validator: (String? value) => _validNumber(
                                 value,
                                 'nightly price',
@@ -526,7 +526,7 @@ class _HostListingFormScreenState extends ConsumerState<HostListingFormScreen> {
                           Expanded(
                             child: _field(
                               controller: _cleaningFee,
-                              label: 'Cleaning fee (USD)',
+                              label: 'Cleaning fee (KES)',
                               validator: (String? value) =>
                                   _validNumber(value, 'cleaning fee'),
                               keyboardType:

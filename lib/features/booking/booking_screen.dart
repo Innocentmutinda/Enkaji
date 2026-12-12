@@ -54,8 +54,9 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final AsyncValue<List<Property>> propertyCatalog =
-        ref.watch(propertyCatalogProvider);
+    final AsyncValue<List<Property>> propertyCatalog = ref.watch(
+      propertyCatalogProvider,
+    );
     final Property? property = _propertyFromList(
       propertyCatalog.value ?? const <Property>[],
       widget.propertyId,
@@ -72,7 +73,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                       : 'This stay is no longer available.',
                   textAlign: TextAlign.center,
                 ),
-          ),
+        ),
       );
     }
 
@@ -222,7 +223,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                       child: Divider(color: AppColors.line),
                     ),
                     _BookingPriceRow(
-                      label: 'Estimate (USD)',
+                      label: 'Estimate (KES)',
                       value: total,
                       bold: true,
                     ),
@@ -371,41 +372,41 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
       builder: (BuildContext context) => StatefulBuilder(
         builder: (BuildContext context, StateSetter setDialogState) =>
             AlertDialog(
-          title: const Text('How many guests?'),
-          content: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: <Widget>[
-              const Text('Guests'),
-              Row(
+              title: const Text('How many guests?'),
+              content: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  IconButton(
-                    onPressed: selectedGuests <= 1
-                        ? null
-                        : () => setDialogState(() => selectedGuests--),
-                    icon: const Icon(Icons.remove_circle_outline),
-                  ),
-                  Text('$selectedGuests'),
-                  IconButton(
-                    onPressed: selectedGuests >= 6
-                        ? null
-                        : () => setDialogState(() => selectedGuests++),
-                    icon: const Icon(Icons.add_circle_outline),
+                  const Text('Guests'),
+                  Row(
+                    children: <Widget>[
+                      IconButton(
+                        onPressed: selectedGuests <= 1
+                            ? null
+                            : () => setDialogState(() => selectedGuests--),
+                        icon: const Icon(Icons.remove_circle_outline),
+                      ),
+                      Text('$selectedGuests'),
+                      IconButton(
+                        onPressed: selectedGuests >= 6
+                            ? null
+                            : () => setDialogState(() => selectedGuests++),
+                        icon: const Icon(Icons.add_circle_outline),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.of(context).pop(selectedGuests),
+                  child: const Text('Done'),
+                ),
+              ],
             ),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(selectedGuests),
-              child: const Text('Done'),
-            ),
-          ],
-        ),
       ),
     );
     if (count != null && mounted) setState(() => _guestCount = count);
@@ -424,15 +425,16 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
       return;
     }
 
-    final _BookingChannel? channel = await showModalBottomSheet<_BookingChannel>(
-      context: context,
-      showDragHandle: true,
-      builder: (BuildContext context) => _BookingOptionsSheet(
-        property: property,
-        hasHostContact: _usableHostPhone(property) != null,
-        hasAffiliateLink: _usableAffiliateUri(property) != null,
-      ),
-    );
+    final _BookingChannel? channel =
+        await showModalBottomSheet<_BookingChannel>(
+          context: context,
+          showDragHandle: true,
+          builder: (BuildContext context) => _BookingOptionsSheet(
+            property: property,
+            hasHostContact: _usableHostPhone(property) != null,
+            hasAffiliateLink: _usableAffiliateUri(property) != null,
+          ),
+        );
     if (channel == null || !mounted) return;
 
     final Uri? target = switch (channel) {
@@ -461,8 +463,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
 
   String? _usableHostPhone(Property property) {
     final String? phone = property.hostPhoneE164?.trim();
-    if (phone == null ||
-        !RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(phone)) {
+    if (phone == null || !RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(phone)) {
       return null;
     }
     return phone;
@@ -492,13 +493,15 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     final int nights = _dateRange.duration.inDays;
     final double base = property.nightlyRate * nights;
     final double total =
-        base + property.cleaningFee + (base + property.cleaningFee) * property.taxRate;
+        base +
+        property.cleaningFee +
+        (base + property.cleaningFee) * property.taxRate;
     final String message =
         'Hi ${property.hostName}, I found ${property.title} on Enkaji. '
         'Is it available from ${_formatDate(_dateRange.start)} to '
         '${_formatDate(_dateRange.end)} for $_guestCount '
         '${_guestCount == 1 ? 'guest' : 'guests'}? The displayed estimate is '
-        '${formatPrice(total)} USD. Please confirm availability and the final '
+        '${formatPrice(total)} KES. Please confirm availability and the final '
         'price. I have not booked yet.';
     return Uri.https(
       'wa.me',
@@ -543,9 +546,7 @@ class _BookingOptionsSheet extends StatelessWidget {
           children: <Widget>[
             Text(
               'Choose how to book',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
+              style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 5),
@@ -636,8 +637,10 @@ class _BookingChannelTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Text(title,
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                    Text(
+                      title,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
                     const SizedBox(height: 3),
                     Text(
                       subtitle,

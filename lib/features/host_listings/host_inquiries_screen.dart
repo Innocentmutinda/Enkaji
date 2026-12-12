@@ -118,7 +118,7 @@ class _InquiryCardState extends ConsumerState<_InquiryCard> {
           ),
           const SizedBox(height: 5),
           Text(
-            'Estimated total: ${formatPrice(handoff.estimatedTotal)} USD',
+            'Estimated total: ${formatPrice(handoff.estimatedTotal)} KES',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
           ),
           if (handoff.isConfirmed)

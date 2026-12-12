@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/utils/formatters.dart';
 import '../../shared/models/property.dart';
 import '../../shared/repositories/property_repository.dart';
 import '../../shared/widgets/shimmer_placeholder.dart';
@@ -207,7 +208,7 @@ class _ReviewCardState extends ConsumerState<_ReviewCard> {
           const SizedBox(height: 4),
           Text(
             '${property.neighborhood} · ${property.type} · '
-            '\$${property.nightlyRate.toStringAsFixed(2)} / night',
+            '${formatPrice(property.nightlyRate)} / night',
             style: const TextStyle(color: AppColors.muted, fontSize: 12),
           ),
           const SizedBox(height: 8),

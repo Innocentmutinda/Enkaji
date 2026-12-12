@@ -62,23 +62,23 @@ class BookingSuccessScreen extends ConsumerWidget {
                             color: Color(0xFFEAF2EA),
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(Icons.check_rounded,
-                              color: AppColors.green, size: 42),
+                          child: const Icon(
+                            Icons.check_rounded,
+                            color: AppColors.green,
+                            size: 42,
+                          ),
                         ),
                         const SizedBox(height: 17),
                         Text(
                           'You’re all set!',
-                          style: Theme.of(context)
-                              .textTheme
-                              .headlineSmall
+                          style: Theme.of(context).textTheme.headlineSmall
                               ?.copyWith(fontWeight: FontWeight.w800),
                         ),
                         const SizedBox(height: 6),
                         const Text(
                           'Your demo reservation is confirmed and saved to your trips.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: AppColors.muted, height: 1.5),
+                          style: TextStyle(color: AppColors.muted, height: 1.5),
                         ),
                         if (property != null) ...<Widget>[
                           const SizedBox(height: 22),
@@ -90,16 +90,23 @@ class BookingSuccessScreen extends ConsumerWidget {
                               child: CachedNetworkImage(
                                 imageUrl: property.images.first,
                                 fit: BoxFit.cover,
-                                placeholder:
-                                    (BuildContext context, String url) =>
-                                        const ShimmerPlaceholder(),
-                                errorWidget: (BuildContext context,
-                                        String url, Object error) =>
-                                    const ColoredBox(
-                                  color: Color(0xFFEAF2EA),
-                                  child: Icon(Icons.home_work_outlined,
-                                      color: AppColors.green, size: 40),
-                                ),
+                                placeholder: (
+                                  BuildContext context,
+                                  String url,
+                                ) => const ShimmerPlaceholder(),
+                                errorWidget:
+                                    (
+                                      BuildContext context,
+                                      String url,
+                                      Object error,
+                                    ) => const ColoredBox(
+                                      color: Color(0xFFEAF2EA),
+                                      child: Icon(
+                                        Icons.home_work_outlined,
+                                        color: AppColors.green,
+                                        size: 40,
+                                      ),
+                                    ),
                               ),
                             ),
                           ),
@@ -107,7 +114,9 @@ class BookingSuccessScreen extends ConsumerWidget {
                           Text(
                             property.title,
                             style: const TextStyle(
-                                fontWeight: FontWeight.w800, fontSize: 16),
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                            ),
                           ),
                         ],
                         const SizedBox(height: 18),
@@ -120,10 +129,12 @@ class BookingSuccessScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          '${formatPrice(booking.total)} USD · No payment was collected',
+                          '${formatPrice(booking.total)} KES · No payment was collected',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 12),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
                         ),
                         const SizedBox(height: 23),
                         SizedBox(
@@ -214,22 +225,27 @@ class BookingDetailsScreen extends ConsumerWidget {
                           fit: BoxFit.cover,
                           placeholder: (BuildContext context, String url) =>
                               const ShimmerPlaceholder(),
-                          errorWidget: (BuildContext context, String url,
-                                  Object error) =>
-                              const ColoredBox(
-                            color: Color(0xFFEAF2EA),
-                            child: Icon(Icons.home_work_outlined,
-                                color: AppColors.green, size: 42),
-                          ),
+                          errorWidget:
+                              (
+                                BuildContext context,
+                                String url,
+                                Object error,
+                              ) => const ColoredBox(
+                                color: Color(0xFFEAF2EA),
+                                child: Icon(
+                                  Icons.home_work_outlined,
+                                  color: AppColors.green,
+                                  size: 42,
+                                ),
+                              ),
                         ),
                       ),
                     ),
                   const SizedBox(height: 18),
                   Text(
                     property?.title ?? 'Your stay',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                        ),
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   if (property != null) ...<Widget>[
                     const SizedBox(height: 4),
@@ -253,8 +269,7 @@ class BookingDetailsScreen extends ConsumerWidget {
                   if (booking.isUpcoming) ...<Widget>[
                     const SizedBox(height: 20),
                     OutlinedButton.icon(
-                      onPressed: () =>
-                          _cancelBooking(context, ref, booking),
+                      onPressed: () => _cancelBooking(context, ref, booking),
                       icon: const Icon(Icons.event_busy_outlined),
                       label: const Text('Cancel reservation'),
                       style: OutlinedButton.styleFrom(
@@ -323,17 +338,23 @@ class _ConfirmationCode extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          const Icon(Icons.confirmation_number_outlined,
-              color: AppColors.green),
+          const Icon(
+            Icons.confirmation_number_outlined,
+            color: AppColors.green,
+          ),
           const SizedBox(width: 10),
           const Expanded(
-            child: Text('Confirmation code',
-                style: TextStyle(color: AppColors.muted, fontSize: 12)),
+            child: Text(
+              'Confirmation code',
+              style: TextStyle(color: AppColors.muted, fontSize: 12),
+            ),
           ),
           Text(
             code,
             style: const TextStyle(
-                color: AppColors.green, fontWeight: FontWeight.w800),
+              color: AppColors.green,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ],
       ),
@@ -351,8 +372,8 @@ class _BookingInfoCard extends StatelessWidget {
     final String status = booking.status == BookingStatus.cancelled
         ? 'Cancelled'
         : booking.isPast
-            ? 'Completed'
-            : 'Confirmed';
+        ? 'Completed'
+        : 'Confirmed';
     return _DetailCard(
       title: 'Stay details',
       children: <Widget>[
@@ -390,9 +411,16 @@ class _CostBreakdown extends StatelessWidget {
               '${formatPrice(booking.nightlyRate)} × ${booking.nights} ${booking.nights == 1 ? 'night' : 'nights'}',
           value: formatPrice(booking.nightlyRate * booking.nights),
         ),
-        _InfoRow(label: 'Cleaning fee', value: formatPrice(booking.cleaningFee)),
+        _InfoRow(
+          label: 'Cleaning fee',
+          value: formatPrice(booking.cleaningFee),
+        ),
         _InfoRow(label: 'Taxes', value: formatPrice(booking.taxes)),
-        _InfoRow(label: 'Total paid', value: formatPrice(booking.total), bold: true),
+        _InfoRow(
+          label: 'Total paid',
+          value: formatPrice(booking.total),
+          bold: true,
+        ),
         const SizedBox(height: 3),
         const Text(
           'The total is a demo estimate. No payment was collected.',
@@ -469,13 +497,17 @@ class _DetailCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(title,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+          ),
           const SizedBox(height: 13),
-          ...children.map((Widget child) => Padding(
-                padding: const EdgeInsets.only(bottom: 11),
-                child: child,
-              )),
+          ...children.map(
+            (Widget child) => Padding(
+              padding: const EdgeInsets.only(bottom: 11),
+              child: child,
+            ),
+          ),
         ],
       ),
     );
@@ -483,11 +515,7 @@ class _DetailCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.label,
-    required this.value,
-    this.bold = false,
-  });
+  const _InfoRow({required this.label, required this.value, this.bold = false});
 
   final String label;
   final String value;
@@ -499,8 +527,10 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Expanded(
-          child: Text(label,
-              style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+          child: Text(
+            label,
+            style: const TextStyle(color: AppColors.muted, fontSize: 12),
+          ),
         ),
         const SizedBox(width: 12),
         Flexible(
@@ -508,8 +538,9 @@ class _InfoRow extends StatelessWidget {
             value,
             textAlign: TextAlign.end,
             style: TextStyle(
-                fontSize: 12,
-                fontWeight: bold ? FontWeight.w800 : FontWeight.w600),
+              fontSize: 12,
+              fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
+            ),
           ),
         ),
       ],
@@ -528,16 +559,16 @@ String _date(DateTime value) =>
     '${_month(value.month)} ${value.day}, ${value.year}';
 
 String _month(int month) => const <String>[
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ][month - 1];
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+][month - 1];

@@ -60,7 +60,7 @@ class BookingController extends AsyncNotifier<List<StayBooking>> {
     final StayBooking booking = StayBooking(
       id: id,
       propertyId: property.id,
-      confirmationCode: 'SW-${id.toUpperCase()}',
+      confirmationCode: 'ENK-${id.toUpperCase()}',
       checkIn: checkIn,
       checkOut: checkOut,
       guestCount: guestCount,

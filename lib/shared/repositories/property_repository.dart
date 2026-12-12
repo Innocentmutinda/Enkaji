@@ -11,7 +11,7 @@ propertyCatalogProvider = FutureProvider<List<Property>>((Ref ref) async {
         'id, title, neighborhood, property_type, description, nightly_rate, '
         'cleaning_fee, tax_rate, neighborhood_median_nightly_rate, rating, '
         'review_count, latitude, longitude, images, amenities, house_rules, '
-        'host_name, host_phone_e164, affiliate_booking_url',
+        'host_name, is_demo, host_phone_e164, affiliate_booking_url',
       )
       .eq('status', 'approved')
       .order('created_at', ascending: false);

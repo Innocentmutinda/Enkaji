@@ -130,6 +130,30 @@ class _PropertyCardState extends State<PropertyCard>
               ),
             ),
           ),
+          if (widget.property.isDemo)
+            Positioned(
+              top: 60,
+              left: 16,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: .68),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text(
+                  'DEMO LISTING',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: .5,
+                  ),
+                ),
+              ),
+            ),
           Positioned(
             top: 16,
             left: 16,

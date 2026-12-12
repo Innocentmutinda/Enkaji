@@ -15,11 +15,11 @@ class SwipeRecord {
 
 class DiscoveryState {
   const DiscoveryState({
-    this.maxNightlyPrice = 45,
-    this.radiusKm = 15,
-    this.locationName = 'Portland, Oregon',
-    this.latitude = 45.5231,
-    this.longitude = -122.6765,
+    this.maxNightlyPrice = 30000,
+    this.radiusKm = 1000,
+    this.locationName = 'Nairobi, Kenya',
+    this.latitude = -1.2921,
+    this.longitude = 36.8219,
     this.savedIds = const <String>{},
     this.seenIds = const <String>{},
     this.history = const <SwipeRecord>[],
@@ -77,25 +77,29 @@ class DiscoveryState {
         )
         .toList();
     candidates.sort((a, b) {
-      final double scoreA = (a.$2 / radiusKm) * .58 + (a.$3 / 100) * .42;
-      final double scoreB = (b.$2 / radiusKm) * .58 + (b.$3 / 100) * .42;
+      final double scoreA =
+          (a.$2 / radiusKm) * .58 + (a.$3 / maxNightlyPrice) * .42;
+      final double scoreB =
+          (b.$2 / radiusKm) * .58 + (b.$3 / maxNightlyPrice) * .42;
       return scoreA.compareTo(scoreB);
     });
-    return candidates.map(((Property, double, double) item) => item.$1).toList();
+    return candidates
+        .map(((Property, double, double) item) => item.$1)
+        .toList();
   }
 
   double distanceTo(Property property) => distanceInKm(
-        latitudeA: latitude,
-        longitudeA: longitude,
-        latitudeB: property.latitude,
-        longitudeB: property.longitude,
-      );
+    latitudeA: latitude,
+    longitudeA: longitude,
+    latitudeB: property.latitude,
+    longitudeB: property.longitude,
+  );
 }
 
 final NotifierProvider<DiscoveryController, DiscoveryState> discoveryProvider =
     NotifierProvider<DiscoveryController, DiscoveryState>(
-  DiscoveryController.new,
-);
+      DiscoveryController.new,
+    );
 
 class DiscoveryController extends Notifier<DiscoveryState> {
   @override
@@ -115,7 +119,8 @@ class DiscoveryController extends Notifier<DiscoveryState> {
     if (state.history.isEmpty) return false;
     final SwipeRecord last = state.history.last;
     final Set<String> saved = {...state.savedIds};
-    if (last.direction == CardSwiperDirection.right) saved.remove(last.propertyId);
+    if (last.direction == CardSwiperDirection.right)
+      saved.remove(last.propertyId);
     state = state.copyWith(
       savedIds: saved,
       seenIds: {...state.seenIds}..remove(last.propertyId),
@@ -153,11 +158,13 @@ class DiscoveryController extends Notifier<DiscoveryState> {
   }
 
   void increaseRadius() {
-    final double nextRadius = state.radiusKm < 5
-        ? 5
-        : state.radiusKm < 15
-            ? 15
-            : 25;
+    final double nextRadius = state.radiusKm < 50
+        ? 50
+        : state.radiusKm < 250
+        ? 250
+        : state.radiusKm < 500
+        ? 500
+        : 1000;
     state = state.copyWith(
       radiusKm: nextRadius,
       history: <SwipeRecord>[],
@@ -167,7 +174,7 @@ class DiscoveryController extends Notifier<DiscoveryState> {
 
   void increaseBudget() {
     state = state.copyWith(
-      maxNightlyPrice: state.maxNightlyPrice + 10,
+      maxNightlyPrice: state.maxNightlyPrice + 5000,
       history: <SwipeRecord>[],
       deckRevision: state.deckRevision + 1,
     );
@@ -197,12 +204,11 @@ class DiscoveryController extends Notifier<DiscoveryState> {
     }
 
     final Position position = await Geolocator.getCurrentPosition();
-    final List<Placemark> placemarks = await Geocoding().placemarkFromCoordinates(
-      position.latitude,
-      position.longitude,
-    );
+    final List<Placemark> placemarks = await Geocoding()
+        .placemarkFromCoordinates(position.latitude, position.longitude);
     final Placemark? place = placemarks.isEmpty ? null : placemarks.first;
-    final String city = place?.locality ?? place?.subAdministrativeArea ?? 'Nearby';
+    final String city =
+        place?.locality ?? place?.subAdministrativeArea ?? 'Nearby';
     final String region = place?.administrativeArea ?? '';
     state = state.copyWith(
       latitude: position.latitude,
@@ -213,5 +219,4 @@ class DiscoveryController extends Notifier<DiscoveryState> {
     );
     return state.locationName;
   }
-
 }

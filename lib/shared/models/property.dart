@@ -18,6 +18,7 @@ class Property {
     required this.hostInitials,
     required this.description,
     required this.houseRules,
+    this.isDemo = false,
     this.ownerId,
     this.hostPhoneE164,
     this.affiliateBookingUrl,
@@ -41,6 +42,7 @@ class Property {
   final String hostInitials;
   final String description;
   final List<String> houseRules;
+  final bool isDemo;
   final String? ownerId;
   final String? hostPhoneE164;
   final String? affiliateBookingUrl;
@@ -54,6 +56,7 @@ class Property {
         (row['images'] as List<dynamic>? ?? <dynamic>[])
             .whereType<String>()
             .toList();
+    final String title = row['title'] as String;
     final String? hostPhone = row['host_phone_e164'] as String?;
     final String hostName = row['host_name'] as String? ?? 'Stay host';
     final List<String> storedAmenities =
@@ -66,7 +69,7 @@ class Property {
             .toList();
     return Property(
       id: row['id'] as String,
-      title: row['title'] as String,
+      title: title,
       neighborhood: row['neighborhood'] as String,
       type: row['property_type'] as String,
       nightlyRate: (row['nightly_rate'] as num).toDouble(),
@@ -85,6 +88,7 @@ class Property {
       hostInitials: _initials(hostName),
       description: row['description'] as String,
       houseRules: storedHouseRules,
+      isDemo: row['is_demo'] as bool? ?? title.startsWith('Demo | '),
       ownerId: row['owner_id'] as String?,
       hostPhoneE164: hostPhone,
       affiliateBookingUrl: row['affiliate_booking_url'] as String?,
@@ -109,6 +113,7 @@ class Property {
     String? hostInitials,
     String? description,
     List<String>? houseRules,
+    bool? isDemo,
     String? hostPhoneE164,
     String? affiliateBookingUrl,
   }) {
@@ -132,6 +137,7 @@ class Property {
       hostInitials: hostInitials ?? this.hostInitials,
       description: description ?? this.description,
       houseRules: houseRules ?? this.houseRules,
+      isDemo: isDemo ?? this.isDemo,
       ownerId: ownerId,
       hostPhoneE164: hostPhoneE164 ?? this.hostPhoneE164,
       affiliateBookingUrl: affiliateBookingUrl ?? this.affiliateBookingUrl,
